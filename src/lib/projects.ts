@@ -271,7 +271,7 @@ export const projects: Project[] = [
   {
     slug: "mercura",
     title: "Mercura",
-    year: "April 2026",
+    year: "April 2026 to November 2026",
     category: "Startup",
     status: "founded",
     icon: Car,
@@ -305,6 +305,10 @@ export const projects: Project[] = [
       "Business strategy",
     ],
     links: [
+      {
+        label: "Conclusion Write Up",
+        href: "https://medium.com/@ben23412341/what-i-learned-building-mercura-an-ai-traffic-light-startup-1f67d9225dfd",
+      },
       {
         label: "mercura.ca",
         href: "https://mercura.ca",
