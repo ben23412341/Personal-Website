@@ -44,6 +44,20 @@ export const achievements: Achievement[] = [
     year: "2026",
   },
   {
+    title: "90%+ Overall High School Average",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "Academic Award in Launching and Leading a Business",
+    year: "2026",
+  },
+  {
+    title: "Academic Award in Healthy Active Living",
+    year: "2026",
+  },
+  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2026" },
+  {
     title: "1st Place in the TKS x Lovable Challenge",
     detail: "Toronto cohort",
     year: "2026",
@@ -90,7 +104,7 @@ export const achievements: Achievement[] = [
     detail: "Highest school average",
     year: "2025",
   },
-  { title: "Honour Roll", year: "2025" },
+  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2025" },
 
   // 2024
   {
