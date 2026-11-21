@@ -29,13 +29,28 @@ export const achievements: Achievement[] = [
     year: "2026",
   },
   {
-    title: "Junior Boys Cross-Country MVP",
+    title: "Junior Boys Cross Country MVP",
     detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "3rd Place Team at OFSAA Cross Country",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "44th Place at OFSAA Cross Country",
+    detail: "Individual",
     year: "2026",
   },
   {
     title: "16th Place at OFSAA Track and Field",
     detail: "3000 m",
+    year: "2026",
+  },
+  {
+    title: "34th Place at Athletics Ontario Cross Country",
+    detail: "Individual",
     year: "2026",
   },
   {
@@ -71,11 +86,15 @@ export const achievements: Achievement[] = [
 
   // 2025
   {
-    title: "4th Place Team at OFSAA Cross-Country",
+    title: "4th Place Team at OFSAA Cross Country",
     detail: "St. Patrick CSS",
     year: "2025",
   },
-  { title: "20th Place at OFSAA Cross-Country", year: "2025" },
+  {
+    title: "20th Place at OFSAA Cross Country",
+    detail: "Individual",
+    year: "2025",
+  },
   {
     title: "14th Place at OFSAA Track and Field",
     detail: "3000 m",
@@ -110,11 +129,15 @@ export const achievements: Achievement[] = [
 
   // 2024
   {
-    title: "3rd Place Team at OFSAA Cross-Country",
+    title: "3rd Place Team at OFSAA Cross Country",
     detail: "Neil McNeil",
     year: "2024",
   },
-  { title: "37th Place at OFSAA Cross-Country", year: "2024" },
+  {
+    title: "37th Place at OFSAA Cross Country",
+    detail: "Individual",
+    year: "2024",
+  },
   {
     title: "2nd Place in the National Let's Talk Science Challenge",
     year: "2024",
