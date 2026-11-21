@@ -50,10 +50,12 @@ export const achievements: Achievement[] = [
   },
   {
     title: "Academic Award in Launching and Leading a Business",
+    detail: "Highest school average",
     year: "2026",
   },
   {
     title: "Academic Award in Healthy Active Living",
+    detail: "Highest school average",
     year: "2026",
   },
   { title: "Honour Roll", detail: "St. Patrick CSS", year: "2026" },
