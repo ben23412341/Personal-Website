@@ -4,17 +4,32 @@ import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { ExperienceArt } from "@/components/site/experience-art";
 import { ExperienceCard } from "@/components/site/experience-card";
+import { ScrollCue } from "@/components/site/scroll-cue";
 import { experiences } from "@/lib/experience";
 
 /** The deck's spokes fan around straight-down before swinging out. */
 const START_ANGLE = 90;
-/** Degrees between neighbouring spokes while stacked, so the pile splays. */
+/** Degrees between neighbouring spokes at rest, so no two swing out alike. */
 const STACK_SPREAD = 5;
-/** How far along its spoke each card sits while stacked, in pixels. */
+/** How far out each spoke reaches at rest, in pixels. */
 const STACK_RADIUS = 54;
-/** Per-card rake across the resting deck, in degrees. */
-const STACK_RAKE = 4;
+/** Size of the cards in the resting hand, against their size in the grid. */
+const HAND_SCALE = 1.08;
+/** Degrees each pair of cards leans out past the pair in front of it. */
+const HAND_LEAN = 8;
+/** Distance below a card to the point the hand turns about, in card widths. */
+const HAND_PIVOT = 2.85;
+/**
+ * How far the leaning cards sit below the top one, in heights: enough that
+ * their inside corners stay behind it instead of poking out over the top.
+ */
+const HAND_DROP = 0.07;
+/** How far the odd card at the back stands up out of the hand, in heights. */
+const HAND_LIFT = 0.24;
+/** The hand's top card, below the middle of the stage, in pixels. */
+const HAND_Y = 4;
 /** Below this the fan is dropped for a plain, scrollable grid. */
 const WIDE = 1024;
 
@@ -40,6 +55,11 @@ const FAN_END = 0.72 / (0.72 + HOLD);
 const ANCHOR_PROGRESS = (FAN_END + 1) / 2;
 const ANCHOR_TOP_PCT =
   ((ANCHOR_PROGRESS * (RUNWAY_SVH - FRAME_SVH)) / RUNWAY_SVH) * 100;
+/**
+ * Seconds the deck's scroll button takes to play the fan: a tenth longer than
+ * the 1.1 every other link on the page scrolls for.
+ */
+const FAN_SECONDS = 1.21;
 
 type Slot = { x: number; y: number };
 
@@ -77,6 +97,43 @@ function computeLayout(width: number, height: number, count: number) {
   return { cardW, cardH, slots };
 }
 
+type Pose = Slot & { lean: number };
+
+/**
+ * Where the cards rest before the fan: held like a hand of cards, so a strip
+ * of every drawing shows. The last card is on top and square. Behind it the
+ * rest pair off to either side, each pair leaning further out than the one in
+ * front, and one left over at the back stands up from the middle. Within a
+ * pair, the card bound for the left of the grid takes the left.
+ */
+function computeHand(slots: Slot[], cardW: number, cardH: number) {
+  const last = slots.length - 1;
+  const poses: Pose[] = slots.map(() => ({ x: 0, y: HAND_Y, lean: 0 }));
+
+  const hold = (i: number, lean: number) => {
+    const turn = (lean * Math.PI) / 180;
+    const pivot = HAND_PIVOT * cardW;
+    poses[i] = {
+      x: Math.sin(turn) * pivot,
+      y: HAND_Y + (1 - Math.cos(turn)) * pivot + HAND_DROP * cardH,
+      lean,
+    };
+  };
+
+  for (let front = last - 1, pair = 1; front >= 0; front -= 2, pair++) {
+    const back = front - 1;
+    if (back < 0) {
+      poses[front].y -= HAND_LIFT * cardH;
+      break;
+    }
+    const frontGoesLeft = slots[front].x < slots[back].x;
+    hold(front, pair * HAND_LEAN * (frontGoesLeft ? -1 : 1));
+    hold(back, pair * HAND_LEAN * (frontGoesLeft ? 1 : -1));
+  }
+
+  return poses;
+}
+
 /** Pick the representation of `target` within 180° of `from`. */
 function shortestAngle(from: number, target: number) {
   let t = target;
@@ -112,6 +169,45 @@ function SectionHeading() {
   );
 }
 
+/**
+ * The button on the resting hand: a prompt to scroll that plays the fan when
+ * clicked. It sits over the middle of the top card but doesn't ride on it, so
+ * it stays under the pointer while the cards move off. The link covers the
+ * whole hand, so a near miss doesn't open a card nobody can read yet. Hidden
+ * by default, since only the resting hand ever shows it.
+ */
+function DeckCue({
+  hand,
+  cardW,
+  cardH,
+}: {
+  hand: Pose[];
+  cardW: number;
+  cardH: number;
+}) {
+  const reach = Math.max(...hand.map((pose) => Math.abs(pose.x)));
+
+  return (
+    <div
+      data-deck-cue
+      className="invisible absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
+      style={{
+        top: `calc(50% + ${HAND_Y}px)`,
+        width: Math.round(2 * reach + cardW * HAND_SCALE * 1.2),
+        height: Math.round(cardH * (HAND_SCALE + 2 * HAND_LIFT)),
+      }}
+    >
+      <ScrollCue
+        targetId="experience"
+        size="lg"
+        data-scroll-lock
+        data-scroll-duration={FAN_SECONDS}
+        className="size-full justify-center"
+      />
+    </div>
+  );
+}
+
 export function ExperienceSection() {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const stageRef = React.useRef<HTMLDivElement>(null);
@@ -130,10 +226,13 @@ export function ExperienceSection() {
 
   const wide = box.w >= WIDE;
 
-  const { cardW, cardH, slots } = React.useMemo(
-    () => computeLayout(box.w, box.h, experiences.length),
-    [box],
-  );
+  const { cardW, cardH, slots, hand } = React.useMemo(() => {
+    const layout = computeLayout(box.w, box.h, experiences.length);
+    return {
+      ...layout,
+      hand: computeHand(layout.slots, layout.cardW, layout.cardH),
+    };
+  }, [box]);
 
   React.useEffect(() => {
     const root = rootRef.current;
@@ -190,12 +289,17 @@ export function ExperienceSection() {
       slots.forEach((_slot, i) => {
         // Offset from the middle of the deck, negative on the left.
         const rank = i - (experiences.length - 1) / 2;
-        // Each card leaves on its own spoke, so the pile splays rather than
-        // sitting as one flat stack on the centre point.
+        // Each card leaves on its own spoke, so they part ways as they go
+        // rather than travelling as one stack.
         const from = START_ANGLE + rank * STACK_SPREAD;
         const to = shortestAngle(from, angles[i]);
-        // Only the stack is raked; every card still lands square.
-        const tilt = rank * STACK_RAKE;
+
+        // The hand is an offset from the end of the spoke that melts away as
+        // the spoke swings. It is worked out on screen, then turned into the
+        // spoke's own frame, which is the one the card moves in.
+        const turn = (from * Math.PI) / 180;
+        const dx = hand[i].x - STACK_RADIUS * Math.cos(turn);
+        const dy = hand[i].y - STACK_RADIUS * Math.sin(turn);
 
         // Spoke swings, holder pushes the card out along it, and the card
         // counter-rotates so it lands square rather than radial.
@@ -213,23 +317,43 @@ export function ExperienceSection() {
           )
           .fromTo(
             faces[i],
-            { rotation: -from + tilt, scale: 0.92 },
-            { rotation: -to, scale: 1, duration: 0.72, ease: "none" },
+            {
+              x: dx * Math.cos(turn) + dy * Math.sin(turn),
+              y: dy * Math.cos(turn) - dx * Math.sin(turn),
+              rotation: -from + hand[i].lean,
+              scale: HAND_SCALE,
+            },
+            {
+              x: 0,
+              y: 0,
+              rotation: -to,
+              scale: 1,
+              duration: 0.72,
+              ease: "none",
+            },
             0,
           );
       });
 
-      // The deck's numerals carry the resting state, and clear early so
-      // they never fight the real writing.
+      // The scroll button carries the resting state. It holds for the first
+      // nudge of a scroll, then clears well before the writing arrives. It
+      // works until the last of it has faded; autoAlpha then hides it, so it
+      // can't take clicks or focus from the cards underneath.
       tl.fromTo(
-        "[data-card-stub]",
-        { opacity: 1 },
-        { opacity: 0, duration: 0.24, ease: "none" },
-        0,
+        "[data-deck-cue]",
+        { autoAlpha: 1 },
+        { autoAlpha: 0, duration: 0.14, ease: "none" },
+        0.08,
       );
 
-      // The writing stays hidden while the cards are still piled up, then
-      // comes in over the back half of the spread.
+      // Each card flies out showing its drawing, which clears as the writing
+      // starts to come in, so there is only ever one of them to look at.
+      tl.fromTo(
+        "[data-card-art]",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.18, ease: "none" },
+        0.27,
+      );
       tl.fromTo(
         "[data-card-body]",
         { opacity: 0 },
@@ -251,7 +375,7 @@ export function ExperienceSection() {
     }, root);
 
     return () => ctx.revert();
-  }, [slots, wide]);
+  }, [slots, hand, wide]);
 
   // Narrow screens: no pin, no fan — a plain grid that just scrolls.
   if (!wide) {
@@ -263,9 +387,9 @@ export function ExperienceSection() {
         <div ref={stageRef} className="relative px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading />
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {experiences.map((item, i) => (
+            {experiences.map((item) => (
               <div key={item.slug} className="min-h-[220px]">
-                <ExperienceCard item={item} index={i} />
+                <ExperienceCard item={item} />
               </div>
             ))}
           </div>
@@ -324,7 +448,7 @@ export function ExperienceSection() {
               ref={stageRef}
               className="relative mx-5 mb-10 mt-8 flex-1 sm:mx-8"
             >
-              {experiences.map((item, i) => (
+              {experiences.map((item) => (
                 <div
                   key={item.slug}
                   data-spoke
@@ -336,11 +460,14 @@ export function ExperienceSection() {
                       className="absolute left-0 top-0"
                       style={{ width: cardW, height: cardH }}
                     >
-                      <ExperienceCard item={item} index={i} />
+                      <ExperienceCard item={item} />
+                      <ExperienceArt slug={item.slug} />
                     </div>
                   </div>
                 </div>
               ))}
+
+              <DeckCue hand={hand} cardW={cardW} cardH={cardH} />
             </div>
           </div>
         </div>

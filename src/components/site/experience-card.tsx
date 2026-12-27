@@ -16,11 +16,9 @@ import { cn } from "@/lib/utils";
  */
 export function ExperienceCard({
   item,
-  index,
   className,
 }: {
   item: Experience;
-  index: number;
   className?: string;
 }) {
   const handleMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
@@ -54,20 +52,6 @@ export function ExperienceCard({
         style={{ opacity: 0.45 }}
       />
 
-      {/* The stacked deck's face. Only ever seen before the cards spread:
-          the section animates it out as the real body fades in, and the
-          resting default here is the settled value for static layouts. */}
-      <span
-        data-card-stub
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 grid place-items-center"
-        style={{ opacity: 0 }}
-      >
-        <span className="font-display text-7xl leading-none tracking-tight text-white/25">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </span>
-
       {/* Spotlight — only on the card actually under the pointer */}
       <span
         aria-hidden="true"
@@ -82,14 +66,9 @@ export function ExperienceCard({
         data-card-body
         className="relative flex h-full flex-col"
       >
-        <div className="flex items-start justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-            {item.period}
-          </span>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-white/30">
-            ({String(index + 1).padStart(2, "0")})
-          </span>
-        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
+          {item.period}
+        </span>
 
         <h3 className="mt-4 font-display text-2xl leading-[1.06] tracking-tight text-white">
           {item.role}

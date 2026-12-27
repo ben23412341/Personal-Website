@@ -233,7 +233,14 @@ export function SmoothScrollProvider({
 
       const lenis = lenisRef.current;
       if (lenis) {
-        lenis.scrollTo(target as HTMLElement);
+        // Any wheel event cancels a scroll in progress, including the ones a
+        // trackpad goes on sending after the fingers lift. A link that gets
+        // clicked mid-scroll can ask to be seen through regardless, and one
+        // that plays an animation on the way can set its own pace.
+        lenis.scrollTo(target as HTMLElement, {
+          lock: anchor.hasAttribute("data-scroll-lock"),
+          duration: Number(anchor.dataset.scrollDuration) || undefined,
+        });
       } else {
         target.scrollIntoView({
           behavior: prefersReducedMotion() ? "auto" : "smooth",
