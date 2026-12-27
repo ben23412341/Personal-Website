@@ -8,10 +8,10 @@ export type Achievement = {
 
 /**
  * Newest year first; the section groups consecutive entries by year. Within a
- * year, most worth seeing first: tech, science and business wins, top honours
- * and podiums, championship placings (national, then provincial), team MVPs,
- * club titles, then general academics. Only the home page's achievements
- * section reads from here.
+ * year, most worth seeing first: tech and science wins, Athlete of the Year,
+ * school awards (academics, then team MVPs), then sports results: team
+ * placings, individual placings (national, then provincial) and club titles.
+ * Only the home page's achievements section reads from here.
  */
 export const achievements: Achievement[] = [
   // 2026
@@ -25,12 +25,38 @@ export const achievements: Achievement[] = [
     ],
   },
   {
+    title: "Junior Male Athlete of the Year",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
     title: "Academic Award in Launching and Leading a Business",
     detail: "Highest school average",
     year: "2026",
   },
   {
-    title: "Junior Male Athlete of the Year",
+    title: "Academic Award in Healthy Active Living",
+    detail: "Highest school average",
+    year: "2026",
+  },
+  {
+    title: "90%+ Overall High School Average",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2026" },
+  {
+    title: "Junior Boys Cross Country MVP",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "Junior Boys Track and Field MVP",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "Junior Boys Soccer MVP",
     detail: "St. Patrick CSS",
     year: "2026",
   },
@@ -60,38 +86,23 @@ export const achievements: Achievement[] = [
     year: "2026",
   },
   {
-    title: "Junior Boys Cross Country MVP",
-    detail: "St. Patrick CSS",
-    year: "2026",
-  },
-  {
-    title: "Junior Boys Track and Field MVP",
-    detail: "St. Patrick CSS",
-    year: "2026",
-  },
-  {
-    title: "Junior Boys Soccer MVP",
-    detail: "St. Patrick CSS",
-    year: "2026",
-  },
-  {
     title: "Gael's Cup Champion",
     detail: "Cherry Beach Blackhawks",
     year: "2026",
   },
+
+  // 2025
+  {
+    title: "Academic Award in French",
+    detail: "Highest school average",
+    year: "2025",
+  },
   {
     title: "90%+ Overall High School Average",
     detail: "St. Patrick CSS",
-    year: "2026",
+    year: "2025",
   },
-  {
-    title: "Academic Award in Healthy Active Living",
-    detail: "Highest school average",
-    year: "2026",
-  },
-  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2026" },
-
-  // 2025
+  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2025" },
   {
     title: "4th Place Team at OFSAA Cross Country Championship",
     detail: "St. Patrick CSS",
@@ -122,17 +133,6 @@ export const achievements: Achievement[] = [
     detail: "Cherry Beach Blackhawks",
     year: "2025",
   },
-  {
-    title: "90%+ Overall High School Average",
-    detail: "St. Patrick CSS",
-    year: "2025",
-  },
-  {
-    title: "Academic Award in French",
-    detail: "Highest school average",
-    year: "2025",
-  },
-  { title: "Honour Roll", detail: "St. Patrick CSS", year: "2025" },
 
   // 2024
   {
