@@ -8,13 +8,59 @@ export type Achievement = {
 
 /**
  * Newest year first; the section groups consecutive entries by year. Within a
- * year: school athletics awards, OFSAA, club soccer, academics, then
- * competitions. Only the home page's achievements section reads from here.
+ * year, most worth seeing first: tech, science and business wins, top honours
+ * and podiums, championship placings (national, then provincial), team MVPs,
+ * club titles, then general academics. Only the home page's achievements
+ * section reads from here.
  */
 export const achievements: Achievement[] = [
   // 2026
   {
+    title: "1st Place in the TKS x Lovable Challenge",
+    detail: "Toronto cohort",
+    year: "2026",
+    links: [
+      { label: "Certificate", href: "/work/tks-lovable-certificate.png" },
+      { label: "Project", href: "/work/tks-lovable-challenge" },
+    ],
+  },
+  {
+    title: "Academic Award in Launching and Leading a Business",
+    detail: "Highest school average",
+    year: "2026",
+  },
+  {
     title: "Junior Male Athlete of the Year",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "3rd Place Team at OFSAA Cross Country Championship",
+    detail: "St. Patrick CSS",
+    year: "2026",
+  },
+  {
+    title: "57th Place at Athletics Canada Cross Country Championship",
+    detail: "Individual",
+    year: "2026",
+  },
+  {
+    title: "16th Place at OFSAA Track and Field",
+    detail: "3000 m",
+    year: "2026",
+  },
+  {
+    title: "34th Place at Athletics Ontario Cross Country Championship",
+    detail: "Individual",
+    year: "2026",
+  },
+  {
+    title: "44th Place at OFSAA Cross Country Championship",
+    detail: "Individual",
+    year: "2026",
+  },
+  {
+    title: "Junior Boys Cross Country MVP",
     detail: "St. Patrick CSS",
     year: "2026",
   },
@@ -29,31 +75,6 @@ export const achievements: Achievement[] = [
     year: "2026",
   },
   {
-    title: "Junior Boys Cross Country MVP",
-    detail: "St. Patrick CSS",
-    year: "2026",
-  },
-  {
-    title: "3rd Place Team at OFSAA Cross Country",
-    detail: "St. Patrick CSS",
-    year: "2026",
-  },
-  {
-    title: "44th Place at OFSAA Cross Country",
-    detail: "Individual",
-    year: "2026",
-  },
-  {
-    title: "16th Place at OFSAA Track and Field",
-    detail: "3000 m",
-    year: "2026",
-  },
-  {
-    title: "34th Place at Athletics Ontario Cross Country",
-    detail: "Individual",
-    year: "2026",
-  },
-  {
     title: "Gael's Cup Champion",
     detail: "Cherry Beach Blackhawks",
     year: "2026",
@@ -64,35 +85,16 @@ export const achievements: Achievement[] = [
     year: "2026",
   },
   {
-    title: "Academic Award in Launching and Leading a Business",
-    detail: "Highest school average",
-    year: "2026",
-  },
-  {
     title: "Academic Award in Healthy Active Living",
     detail: "Highest school average",
     year: "2026",
   },
   { title: "Honour Roll", detail: "St. Patrick CSS", year: "2026" },
-  {
-    title: "1st Place in the TKS x Lovable Challenge",
-    detail: "Toronto cohort",
-    year: "2026",
-    links: [
-      { label: "Certificate", href: "/work/tks-lovable-certificate.png" },
-      { label: "Project", href: "/work/tks-lovable-challenge" },
-    ],
-  },
 
   // 2025
   {
-    title: "4th Place Team at OFSAA Cross Country",
+    title: "4th Place Team at OFSAA Cross Country Championship",
     detail: "St. Patrick CSS",
-    year: "2025",
-  },
-  {
-    title: "20th Place at OFSAA Cross Country",
-    detail: "Individual",
     year: "2025",
   },
   {
@@ -101,13 +103,18 @@ export const achievements: Achievement[] = [
     year: "2025",
   },
   {
-    title: "Gael's Cup Champion",
-    detail: "Cherry Beach Greyhawks",
+    title: "20th Place at OFSAA Cross Country Championship",
+    detail: "Individual",
     year: "2025",
   },
   {
     title: "Umbro Top Rated Series Challenge Cup Champion",
     detail: "Cherry Beach Blackhawks",
+    year: "2025",
+  },
+  {
+    title: "Gael's Cup Champion",
+    detail: "Cherry Beach Greyhawks",
     year: "2025",
   },
   {
@@ -129,13 +136,7 @@ export const achievements: Achievement[] = [
 
   // 2024
   {
-    title: "3rd Place Team at OFSAA Cross Country",
-    detail: "Neil McNeil",
-    year: "2024",
-  },
-  {
-    title: "37th Place at OFSAA Cross Country",
-    detail: "Individual",
+    title: "1st Place in the International FLUOR Engineering Challenge",
     year: "2024",
   },
   {
@@ -143,17 +144,23 @@ export const achievements: Achievement[] = [
     year: "2024",
   },
   {
-    title: "1st Place in the International FLUOR Engineering Challenge",
+    title: "3rd Place Team at OFSAA Cross Country Championship",
+    detail: "Neil McNeil",
+    year: "2024",
+  },
+  {
+    title: "37th Place at OFSAA Cross Country Championship",
+    detail: "Individual",
     year: "2024",
   },
 
   // 2023
   {
-    title: "1st Place in the National Let's Talk Science Challenge",
+    title: "1st Place in the International FLUOR Engineering Challenge",
     year: "2023",
   },
   {
-    title: "1st Place in the International FLUOR Engineering Challenge",
+    title: "1st Place in the National Let's Talk Science Challenge",
     year: "2023",
   },
   {
@@ -163,11 +170,11 @@ export const achievements: Achievement[] = [
 
   // 2022
   {
-    title: "5th Place in the International FLUOR Engineering Challenge",
+    title: "Perfect Score in the International Beaver Computing Challenge",
     year: "2022",
   },
   {
-    title: "Perfect Score in the International Beaver Computing Challenge",
+    title: "5th Place in the International FLUOR Engineering Challenge",
     year: "2022",
   },
 ];
