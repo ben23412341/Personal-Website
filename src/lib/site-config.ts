@@ -53,7 +53,7 @@ export const siteConfig = {
   /** TODO: placeholder copy — rewrite in your own words. */
   about: {
     index: "01",
-    heading: "I build things.",
+    heading: "I can make it happen.",
     body: [
       // Opens in the third person on purpose: this is the one sentence on the
       // site that says, in plain words a search engine can match, who Ben
