@@ -31,11 +31,12 @@ const SIDE_SLOT = 0;
 const BOTTOM_SLOT = 90;
 /**
  * Node ring radius, as a fraction of the wheel's width. Stacked screens pull
- * it in: at 0.37 the labels of the nodes out at the sides hang past the edge
- * of a phone and give the page something to scroll sideways over.
+ * it in a touch, to keep the labels of the nodes out at the sides clear of the
+ * edge of a phone. It cannot come in much further: with seven nodes, a tighter
+ * ring runs each circle into the label of the node above it.
  */
 const RADIUS_BESIDE = 0.37;
-const RADIUS_STACKED = 0.32;
+const RADIUS_STACKED = 0.36;
 
 /** Fold an angle into [-180, 180). 0 is the right-hand side of the circle. */
 function normalize(angle: number) {
@@ -273,7 +274,7 @@ export function WorkSection() {
             >
               {/* Orbit rings. The outer one carries the nodes, so its inset is
                   the other half of whichever radius is in play. */}
-              <div className="pointer-events-none absolute inset-[18%] rounded-full border border-white/12 lg:inset-[13%]" />
+              <div className="pointer-events-none absolute inset-[14%] rounded-full border border-white/12 lg:inset-[13%]" />
               <div className="pointer-events-none absolute inset-[32%] rounded-full border border-white/6 lg:inset-[30%]" />
 
               {/* Hub */}

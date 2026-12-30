@@ -1,4 +1,12 @@
-import { Car, Gauge, Heart, Sparkles, Trash2, Trophy } from "lucide-react";
+import {
+  Car,
+  Gauge,
+  Heart,
+  Sparkles,
+  Terminal,
+  Trash2,
+  Trophy,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type ProjectStatus = "shipped" | "founded" | "building" | "concept";
@@ -355,6 +363,41 @@ export const projects: Project[] = [
       },
     ],
     related: ["tks-lovable-challenge", "trash-sorting-robot"],
+  },
+  {
+    slug: "python-projects",
+    title: "Python Projects",
+    year: "December 2026",
+    category: "Programming",
+    status: "shipped",
+    icon: Terminal,
+    summary:
+      "My smaller Python work in one place: a Sudoku solver I built with recursive backtracking, and my LeetCode profile.",
+    body: [
+      "This is the home for my smaller Python work. Right now that is a Sudoku solver I built, along with my LeetCode profile, where I solve coding problems in Python.",
+      "The solver takes a 9 by 9 grid, with zeros for the empty cells, and fills it in using recursive backtracking. It finds the first empty cell and tries the numbers 1 to 9, skipping any that are already in that row, column or 3 by 3 box. When a number fits, it places it and calls itself on the rest of the grid. If that leads to a dead end, it sets the cell back to zero and tries the next number. Once there are no empty cells left, the puzzle is solved. If every option fails, it reports that there is no solution.",
+      "It is about 60 lines of plain Python with no libraries. The example puzzle in the repository has only 17 clues, which is the fewest a Sudoku can have and still have exactly one solution.",
+    ],
+    // Ranked: the overview panel shows only the first six.
+    stack: [
+      "Python",
+      "Algorithms",
+      "Recursion",
+      "Backtracking",
+      "Problem solving",
+      "Git and GitHub",
+    ],
+    links: [
+      {
+        label: "Sudoku Solver on GitHub",
+        href: "https://github.com/ben23412341/Sudoku-Solver",
+      },
+      {
+        label: "LeetCode profile",
+        href: "https://leetcode.com/u/bdev2341/",
+      },
+    ],
+    related: ["trash-sorting-robot", "mercura"],
   },
   {
     slug: "coming-soon",
